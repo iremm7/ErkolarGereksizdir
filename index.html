@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animated Text</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background-color: #FFE5EC; /* updated background */
+    }
+
+    #text {
+        position: absolute;
+        font-size: 80px;
+        font-weight: bold;
+        color: #5F9EA0;
+        text-shadow:
+            2px 2px 0 #49796B,
+            4px 4px 0 #49796B,
+            6px 6px 12px rgba(0,0,0,0.35);
+        white-space: nowrap;
+        opacity: 1;
+        transform-origin: center;
+    }
+</style>
+</head>
+<body>
+
+<div id="text">Erkolar Kapatılsın</div>
+
+<script>
+const text = document.getElementById("text");
+
+let x = window.innerWidth / 2 - 300;
+let y = window.innerHeight / 2 - 50;
+
+let dx = 0.8;
+let dy = 0.7;
+let angle = 0;
+let scale = 1;
+let opacity = 1;
+let fadeDirection = -0.005;
+let scaleDirection = 0.003;
+
+function animate() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const rect = text.getBoundingClientRect();
+
+    x += dx;
+    y += dy;
+
+    if (x + rect.width > width || x < 0) dx *= -1;
+    if (y + rect.height > height || y < 0) dy *= -1;
+
+    angle += 0.3;
+
+    scale += scaleDirection;
+    if (scale > 1.2 || scale < 0.9) scaleDirection *= -1;
+
+    opacity += fadeDirection;
+    if (opacity > 1 || opacity < 0.4) fadeDirection *= -1;
+
+    text.style.left = x + "px";
+    text.style.top = y + "px";
+    text.style.opacity = opacity;
+    text.style.transform = `rotate(${angle}deg) scale(${scale})`;
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
